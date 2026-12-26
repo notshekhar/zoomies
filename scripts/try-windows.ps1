@@ -4,11 +4,11 @@
 $ErrorActionPreference = 'Stop'
 
 $zoomies = "$env:LOCALAPPDATA\Programs\Zoomies"
-$addon = "$zoomies\resources\app\dist\native\desktop.node" -replace '\\', '/'
+$env:ADDON = "$zoomies\resources\app\dist\native\desktop.node"
 $app = Resolve-Path "$PSScriptRoot\..\apps\zoomies"
 
 function Ask-Desktop([string] $question) {
-    $answer = node -e "const m = { exports: {} }; process.dlopen(m, '$addon'); console.log(JSON.stringify(m.exports.$question()))"
+    $answer = node -e "console.log(JSON.stringify(require(process.env.ADDON).$question()))"
     if ($LASTEXITCODE) { throw "the addon could not answer $question()" }
     Write-Host "$question() = $answer"
     # A list of one would otherwise come out as the one thing in it.

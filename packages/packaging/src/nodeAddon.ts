@@ -54,7 +54,8 @@ async function compileForWindows({ name, folder, libraries = [] }: NodeAddon, ou
       ...["-std=c++17", "-O2", "-shared", "-I", headersFolder()],
       ...["-o", out, join(folder, `${name}.cpp`), nodeApi],
       ...[...libraries, "delayimp"].map((library) => `-l${library}`),
-      "-Wl,/DELAYLOAD:node.exe",
+      // Nobody links against an addon, so no library of it is left beside it.
+      "-Wl,/DELAYLOAD:node.exe,/NOIMPLIB,/NOEXP",
     ]);
   } finally {
     await rm(scratch, { recursive: true, force: true });
