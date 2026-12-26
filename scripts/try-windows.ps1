@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Stop'
 
 $zoomies = "$env:LOCALAPPDATA\Programs\Zoomies"
-$env:ADDON = "$zoomies\resources\app\dist\native\desktop.node"
+$env:ADDON = "$zoomies\resources\app.asar.unpacked\dist\native\desktop.node"
 $app = Resolve-Path "$PSScriptRoot\..\apps\zoomies"
 
 function Ask-Desktop([string] $question) {
@@ -35,6 +35,7 @@ Save-Screen "$app\release\screen.png"
 $said = $smoke | Wait-Job | Receive-Job | Out-String
 Write-Host $said
 if ($said -notmatch 'there is an animal') { throw 'no animal came' }
+if ($said -match 'cannot see the desktop') { throw 'the app itself could not load the addon' }
 
 $film = Start-Process pwsh -PassThru -ArgumentList '-NoProfile', '-Command', @'
 Add-Type -AssemblyName System.Windows.Forms
