@@ -90,7 +90,7 @@ jobs:
               if: always()
               with:
                   name: windows-screen
-                  path: apps/zoomies/release/screen.png
+                  path: apps/zoomies/release/screen-*.png
             - uses: actions/upload-artifact@v4
               with:
                   name: zoomies-windows
