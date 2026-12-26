@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer } from "electron";
 
-import { petBridge } from "@oren/pet/shell/bridge";
+import { petBridge } from "pet-engine/desktop/bridge";
 
 import { DEV_BUILD_FLAG, LOGIN_CHANNELS, type ZoomiesBridge } from "./settingsBridge";
 

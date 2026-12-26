@@ -57,6 +57,10 @@ Start-Sleep 5
 if (-not (Ask-Desktop 'windows').Count) { throw 'it sees no window' }
 if (Ask-Desktop 'fullScreen') { throw 'it takes an ordinary window for a full-screen one' }
 
+# There is no loudspeaker on GitHub's machines. pet-engine tries the ears with one that is none.
+$hears = node -e "const ears = require(process.argv[1]); console.log(ears.canHear() && Array.isArray(ears.players()))" "$zoomies\resources\app.asar.unpacked\dist\native\ears.node"
+if ($hears -ne 'true') { throw 'the ears do not load' }
+
 $smoke = Start-Job { Set-Location $using:app; bun smoke.ts "$using:zoomies\Zoomies.exe" 90 2>&1 }
 $came = Wait-Until { Test-Pet }
 Start-Sleep 5

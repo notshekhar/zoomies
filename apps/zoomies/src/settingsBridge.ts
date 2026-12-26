@@ -1,5 +1,5 @@
-/** What the settings page can ask of the app, besides the pet's own (@oren/pet/protocol). */
-import type { PetBridge } from "@oren/pet/protocol";
+/** What the settings page can ask of the app, besides the pet's own (pet-engine/desktop/protocol). */
+import type { PetBridge } from "pet-engine/desktop/protocol";
 
 /** How a preload is told that the app runs from source: it cannot ask `app.isPackaged`. */
 export const DEV_BUILD_FLAG = "--zoomies-dev-build";

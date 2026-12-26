@@ -1,6 +1,7 @@
 /**
  * Compiles a native source into a Node-API addon: <name>.mm on a Mac,
- * <name>.cpp on Windows. Node-API keeps it loading across Electron versions.
+ * <name>.cpp on Windows, or <name>.zig on both (zigAddon.ts). Node-API keeps
+ * it loading across Electron versions.
  * loadAddon.ts loads it.
  */
 import { mkdtemp, rm } from "node:fs/promises";
@@ -8,9 +9,12 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 import { compileWithSdkFallback, UNIVERSAL_ARCH } from "./macNative.js";
+import { compileZigAddon } from "./zigAddon.js";
 
 export interface NodeAddon {
   readonly name: string;
+  /** C++ when it does not say. */
+  readonly language?: "c++" | "zig";
   /** The folder its sources are in. */
   readonly folder: string;
   /** What it uses of macOS. */
@@ -65,6 +69,7 @@ async function compileForWindows({ name, folder, libraries = [] }: NodeAddon, ou
 /** Writes `<outdir>/<name>.node`. */
 export async function compileNodeAddon(addon: NodeAddon, outdir: string): Promise<void> {
   const out = join(outdir, `${addon.name}.node`);
+  if (addon.language === "zig") return compileZigAddon(addon, out);
   if (process.platform === "win32") return compileForWindows(addon, out);
   await compileWithSdkFallback(`${addon.name}.mm`, (sdk) => macCommand(addon, sdk, out));
 }

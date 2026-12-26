@@ -7,12 +7,12 @@
     },
     "apps/zoomies": {
       "name": "@oren/zoomies",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@fontsource-variable/dm-sans": "^5.2.8",
         "@oren/packaging": "workspace:*",
-        "@oren/pet": "workspace:*",
         "electron": "40.10.6",
+        "pet-engine": "github:notshekhar/pet-engine#v0.2.0",
       },
       "devDependencies": {
         "@electron/packager": "^20.2.0",
@@ -27,19 +27,6 @@
         "@types/node": "^26.1.1",
         "bun-types": "1.5.0",
         "node-api-headers": "^1.9.0",
-      },
-    },
-    "packages/pet": {
-      "name": "@oren/pet",
-      "version": "0.1.0",
-      "dependencies": {
-        "@fontsource-variable/dm-sans": "^5.2.8",
-        "@oren/packaging": "workspace:*",
-      },
-      "devDependencies": {
-        "@types/node": "^26.1.1",
-        "bun-types": "1.5.0",
-        "electron": "40.10.6",
       },
     },
   },
@@ -70,8 +57,6 @@
     "@malept/cross-spawn-promise": ["@malept/cross-spawn-promise@2.0.0", "", { "dependencies": { "cross-spawn": "^7.0.1" } }, "sha512-1DpKU0Z5ThltBwjNySMC14g0CkbyhCaz9FkhxqNsZI6uAPJXFS8cMXlBKo26FJ8ZuW6S9GCMcR9IO5k2X5/9Fg=="],
 
     "@oren/packaging": ["@oren/packaging@workspace:packages/packaging"],
-
-    "@oren/pet": ["@oren/pet@workspace:packages/pet"],
 
     "@oren/zoomies": ["@oren/zoomies@workspace:apps/zoomies"],
 
@@ -132,6 +117,8 @@
     "path-scurry": ["path-scurry@3.0.3", "", { "dependencies": { "lru-cache": "^11.0.0", "minipass": "^7.1.2" } }, "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg=="],
 
     "pe-library": ["pe-library@1.0.1", "", {}, "sha512-nh39Mo1eGWmZS7y+mK/dQIqg7S1lp38DpRxkyoHf0ZcUs/HDc+yyTjuOtTvSMZHmfSLuSQaX945u05Y2Q6UWZg=="],
+
+    "pet-engine": ["pet-engine@github:notshekhar/pet-engine#c6f69fb", { "peerDependencies": { "electron": ">=40" }, "optionalPeers": ["electron"] }, "notshekhar-pet-engine-c6f69fb", "sha512-Mms/NSECc0Y9N9YLEVuJ4WoLyV/lpVma6V9cy9/uU3aBhBKKQxAp+dLilmrteiS/wEtxMAk0Nq001N89iloMaQ=="],
 
     "plist": ["plist@3.1.1", "", { "dependencies": { "@xmldom/xmldom": "^0.9.10", "base64-js": "^1.5.1", "xmlbuilder": "^15.1.1" } }, "sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA=="],
 

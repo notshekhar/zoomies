@@ -1,12 +1,17 @@
 /** The one ordinary window: which animal, and how it lives. */
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow, ipcMain, screen } from "electron";
 
-import type { PetPage } from "@oren/pet/shell/window";
+import type { PetPage } from "pet-engine/desktop/window";
 
 import type { LoginItem } from "./loginItem";
 import { LOGIN_CHANNELS } from "./settingsBridge";
 
-const SIZE = { width: 520, height: 668 };
+/** The page scrolls, so only its height is yours to change. */
+const WIDTH = 520;
+const HEIGHT = { least: 420, wanted: 820 };
+
+/** As high as it wants to be, or as the screen has room for under its title bar. */
+const heightHere = (): number => Math.min(HEIGHT.wanted, screen.getPrimaryDisplay().workAreaSize.height - 40);
 
 /** A Mac would go to the desktop the window was left on. For a moment it is on all of them, and then only on this one. */
 function showOnThisDesktop(window: BrowserWindow): void {
@@ -42,9 +47,12 @@ export class SettingsWindow {
   #create(): BrowserWindow {
     const { url, preloadPath, preloadArguments = [] } = this.#page;
     const window = new BrowserWindow({
-      ...SIZE,
+      width: WIDTH,
+      height: heightHere(),
+      minWidth: WIDTH,
+      maxWidth: WIDTH,
+      minHeight: HEIGHT.least,
       useContentSize: true,
-      resizable: false,
       maximizable: false,
       fullscreenable: false,
       title: app.getName(),

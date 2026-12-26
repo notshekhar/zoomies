@@ -35,8 +35,15 @@ Then look for the paw in the menu bar or next to the clock.
 
 ## What they do
 
-- **Fourteen animals**, up to five at once: eight cats, a shiba, a corgi, a
-  dachshund, a rabbit, a fox and a red panda. Each has a character of its own.
+- **Twenty-eight animals**, up to ten at once: eight cats, a shiba, a corgi, a
+  dachshund, a rabbit, a fox and a red panda, and from the zoo and the farm a
+  lion, tiger, panther, wolf, giraffe, zebra, horse, elephant, cow, pig, sheep,
+  panda, raccoon and rat. Each has a character of its own.
+- **They hear what your computer plays** (Windows, and macOS 14.2 or newer): they
+  dance to your music and hide from a horror film. macOS asks you first, and you
+  can turn it off. It never uses the microphone, and nothing is recorded.
+- **They can be heard too**, if you like: now and then a soft meow, moo or roar.
+  Off until you switch it on.
 - **They know each other.** They say hello, play tag, wash each other, nap in a
   pile, and some of them do not get along.
 - **They are bodies, not animations.** Pick one up and throw it: it hits the
@@ -71,9 +78,10 @@ Windows: **Settings → Apps → Installed apps → Zoomies → Uninstall**.
 
 ## Build it
 
-You need [Bun](https://bun.sh) 1.5 and a C++ compiler: Xcode's command line
-tools on a Mac, LLVM and Visual Studio's build tools on Windows, where the
-installer also needs [Inno Setup](https://jrsoftware.org/isinfo.php).
+You need [Bun](https://bun.sh) 1.5, [Zig](https://ziglang.org/download) 0.17.1 and
+a C++ compiler: Xcode's command line tools on a Mac, LLVM and Visual Studio's
+build tools on Windows, where the installer also needs
+[Inno Setup](https://jrsoftware.org/isinfo.php).
 
 ```
 bun install
@@ -82,5 +90,6 @@ bun run test       # types and tests
 bun run package    # apps/zoomies/release
 ```
 
-`packages/pet` is the animals, `apps/zoomies` the app round them. The same
-animals live in [oren](https://github.com/notshekhar/oren).
+This is the app. The animals are
+[pet-engine](https://github.com/notshekhar/pet-engine), and live in
+[oren](https://github.com/notshekhar/oren) too.

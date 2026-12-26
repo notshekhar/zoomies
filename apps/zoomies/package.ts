@@ -17,6 +17,8 @@ import { dropExtraLocales } from "@oren/packaging/locales";
 import { hostTarget, parseTarget, type Target } from "@oren/packaging/target";
 import { makeWindowsInstaller } from "@oren/packaging/windowsInstaller";
 
+import { HEARING_INFO } from "pet-engine/desktop/addon";
+
 import manifest from "./package.json" with { type: "json" };
 
 const here = import.meta.dir;
@@ -50,7 +52,7 @@ async function packageFor(target: Target): Promise<string> {
     // What Windows says about the program.
     win32metadata: { CompanyName: "notshekhar", FileDescription: productName, ProductName: productName },
     // It lives in the menu bar: no Dock icon, not even while it starts.
-    extendInfo: { LSUIElement: true },
+    extendInfo: { LSUIElement: true, ...HEARING_INFO },
     prune: false,
     overwrite: true,
     quiet: true,

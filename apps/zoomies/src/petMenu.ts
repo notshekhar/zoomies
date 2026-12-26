@@ -2,20 +2,20 @@
 import { app, Menu, type MenuItemConstructorOptions, Tray } from "electron";
 import { join } from "node:path";
 
-import { isFull, kindsOf, toggled } from "@oren/pet/choosing";
-import { ANIMALS } from "@oren/pet/engine/animals";
-import { PET_SIZES } from "@oren/pet/protocol";
-import type { SurpriseName } from "@oren/pet/engine/surprises/index";
-import type { PetSettingsStore } from "@oren/pet/shell/settings";
+import { isFull, kindsOf, toggled } from "pet-engine/desktop/choosing";
+import { ANIMALS, PET_SIZES, type SurpriseName } from "pet-engine";
+import type { PetSettingsStore } from "pet-engine/desktop/settings";
 
 import type { LoginItem } from "./loginItem";
 
 export interface PetMenuDeps {
   readonly settings: PetSettingsStore;
   readonly login: LoginItem;
+  readonly canHear: boolean;
   readonly assets: string;
   readonly openSettings: () => void;
   readonly surprise: (name?: SurpriseName) => void;
+  readonly drawSurfaces: () => void;
 }
 
 const SURPRISES: readonly (readonly [SurpriseName, string])[] = [["tornado", "Tornado"], ["treat", "Something to eat"], ["dot", "Red dot"], ["ufo", "UFO"], ["ball", "Beach ball"], ["balloon", "Balloon"], ["cloud", "Rain cloud"]];
@@ -46,21 +46,36 @@ export class PetMenu {
   }
 
   #items(): MenuItemConstructorOptions[] {
-    const { settings, login, openSettings, surprise } = this.#deps;
-    const { on, followsCursor, size } = settings.current;
+    const { settings, login, canHear, openSettings, surprise } = this.#deps;
+    const { on, followsCursor, inCage, hears, speaks, size } = settings.current;
     return [
       { label: `Show ${app.getName()} Window`, accelerator: "CmdOrCtrl+,", click: openSettings },
       { type: "separator" },
       { label: "On the screen", type: "checkbox", checked: on, click: () => settings.save({ on: !on }) },
       { label: "Follow the mouse", type: "checkbox", checked: followsCursor, enabled: on, click: () => settings.save({ followsCursor: !followsCursor }) },
+      { label: "Locked in the cage", type: "checkbox", checked: inCage, enabled: on, click: () => settings.save({ inCage: !inCage }) },
+      ...(canHear ? [{ label: "React to sounds", type: "checkbox", checked: hears, enabled: on && !followsCursor, click: () => settings.save({ hears: !hears }) } as const] : []),
+      { label: "Let them be heard", type: "checkbox", checked: speaks, enabled: on, click: () => settings.save({ speaks: !speaks }) },
       { type: "separator" },
-      // They happen by themselves too. On the large floor, where a pet follows the mouse, there are none.
-      { label: "Surprise them", enabled: on && !followsCursor, submenu: [{ label: "Anything", click: () => surprise() }, { type: "separator" }, ...SURPRISES.map(([name, label]) => ({ label, click: () => surprise(name) }))] },
+      // They happen by themselves too. On the large floor, where a pet follows the mouse, there are none, and none fits into the cage.
+      { label: "Surprise them", enabled: on && !followsCursor && !inCage, submenu: [{ label: "Anything", click: () => surprise() }, { type: "separator" }, ...SURPRISES.map(([name, label]) => ({ label, click: () => surprise(name) }))] },
       { label: "Pets", submenu: this.#pets() },
       { label: "Size", submenu: PET_SIZES.map((value) => ({ label: capitalized(value), type: "radio", checked: value === size, click: () => settings.save({ size: value }) })) },
+      { label: "Debug", submenu: this.#debug() },
       { type: "separator" },
       ...(login.canChange ? [{ label: "Open at login", type: "checkbox", checked: login.isOn, click: () => this.#toggleLogin() } as const, { type: "separator" } as const] : []),
       { label: `Quit ${app.getName()}`, accelerator: "CmdOrCtrl+Q", click: () => app.quit() },
+    ];
+  }
+
+  /** For whoever wonders what they stand on, or wants to give them something else. */
+  #debug(): MenuItemConstructorOptions[] {
+    const { settings, drawSurfaces } = this.#deps;
+    const { on, followsCursor, inCage, showsSurfaces } = settings.current;
+    return [
+      { label: "Show surfaces", type: "checkbox", checked: showsSurfaces, enabled: on, click: () => settings.save({ showsSurfaces: !showsSurfaces }) },
+      // Nobody stands on them while they follow the mouse or sit in the cage.
+      { label: "Draw floors and boxes…", enabled: on && !followsCursor && !inCage, click: drawSurfaces },
     ];
   }
 

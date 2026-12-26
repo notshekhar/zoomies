@@ -3,9 +3,9 @@ import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { PetSettingsStore } from "@oren/pet/shell/settings";
+import { PetSettingsStore } from "pet-engine/desktop/settings";
 
-import { SettingsFile } from "./settingsFile";
+import { AT_FIRST, SettingsFile } from "./settingsFile";
 
 let home: string;
 let path: string;
@@ -15,18 +15,18 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
-const OPTIONS = { isDevBuild: false, isOnAtFirst: true };
+const OPTIONS = { isDevBuild: false, atFirst: AT_FIRST };
 
 test("the pet is there from the first start, and what is changed is there on the next one", () => {
   const first = new SettingsFile(path);
   expect(first.isNew).toBe(true);
   const settings = new PetSettingsStore(first, OPTIONS);
-  expect(settings.current.on).toBe(true);
-  settings.save({ kind: "corgi", on: false });
+  expect(settings.current).toMatchObject({ on: true, hears: true });
+  settings.save({ kind: "corgi", on: false, hears: false });
 
   const next = new SettingsFile(path);
   expect(next.isNew).toBe(false);
-  expect(new PetSettingsStore(next, OPTIONS).current).toMatchObject({ kind: "corgi", on: false });
+  expect(new PetSettingsStore(next, OPTIONS).current).toMatchObject({ kind: "corgi", on: false, hears: false });
   expect(readdirSync(join(home, "in"))).toEqual(["settings.json"]);
 });
 

@@ -34,6 +34,9 @@ jobs:
             - uses: oven-sh/setup-bun@v2
               with:
                   bun-version: 1.5.0
+            - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+              with:
+                  version: 0.17.1
             - run: bun install --frozen-lockfile
             - name: Package
               working-directory: apps/zoomies
@@ -62,6 +65,9 @@ jobs:
             - uses: oven-sh/setup-bun@v2
               with:
                   bun-version: 1.5.0
+            - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+              with:
+                  version: 0.17.1
             - run: bun install --frozen-lockfile
             - run: choco install innosetup --no-progress -y
             - name: Package

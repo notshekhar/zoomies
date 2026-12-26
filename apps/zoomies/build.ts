@@ -1,9 +1,9 @@
-/** Bundles Zoomies into dist/: Electron's main process and preload (CommonJS, as Electron needs them), the two pages, and what the pet sees of the desktop. */
+/** Bundles Zoomies into dist/: Electron's main process and preload (CommonJS, as Electron needs them), the two pages, and what the pet sees and hears of the computer. */
 import { cp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 
 import { compileNodeAddon } from "@oren/packaging/nodeAddon";
-import { DESKTOP_ADDON } from "@oren/pet/shell/addon";
+import { petAddons } from "pet-engine/desktop/addon";
 
 const here = import.meta.dir;
 const dist = join(here, "dist");
@@ -24,5 +24,5 @@ await Promise.all([
   bundle({ entrypoints: ["pet.html", "settings.html"].map((page) => join(here, "src", "pages", page)), outdir: join(dist, "pages"), target: "browser", minify: true, publicPath: "./" }),
   cp(join(here, "assets"), join(dist, "assets"), { recursive: true }),
   // Each system's build runs on that system, so it compiles wherever it is needed.
-  process.platform !== "linux" ? compileNodeAddon(DESKTOP_ADDON, join(dist, "native")) : null,
+  ...petAddons().map((addon) => compileNodeAddon(addon, join(dist, "native"))),
 ]);

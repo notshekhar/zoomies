@@ -2,7 +2,11 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-import type { Keep } from "@oren/pet/shell/settings";
+import type { PetSettings } from "pet-engine/desktop/protocol";
+import type { Keep } from "pet-engine/desktop/settings";
+
+/** Whoever installs this wants a pet, and one that dances. macOS still asks before it hears anything. */
+export const AT_FIRST: Partial<PetSettings> = { on: true, hears: true };
 
 export class SettingsFile implements Keep {
   readonly #path: string;
