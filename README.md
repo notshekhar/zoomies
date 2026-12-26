@@ -21,9 +21,15 @@ opening the zip yourself: macOS would refuse to open it.
 
 **Windows** (64-bit)
 
-Take [`Zoomies-Setup.exe`](https://github.com/notshekhar/zoomies/releases/latest/download/Zoomies-Setup.exe)
-and run it. It needs no administrator. The installer is not signed, so Windows
-may say it protected your PC: **More info**, then **Run anyway**.
+In PowerShell:
+
+```
+irm https://raw.githubusercontent.com/notshekhar/zoomies/main/install.ps1 | iex
+```
+
+Or take [`Zoomies-Setup.exe`](https://github.com/notshekhar/zoomies/releases/latest/download/Zoomies-Setup.exe)
+and run it. It is not signed, so Windows may say it protected your PC: **More
+info**, then **Run anyway**. Neither needs an administrator.
 
 Then look for the paw in the menu bar or next to the clock.
 

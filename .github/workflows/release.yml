@@ -67,13 +67,22 @@ jobs:
             - name: Package
               working-directory: apps/zoomies
               run: bun package.ts win32-x64
-            # What people get: installed, not only built.
+            # What people get: installed the way they do it, in the PowerShell that Windows comes with.
             - name: Install
               working-directory: apps/zoomies/release
-              shell: pwsh
+              shell: powershell
               run: |
-                  $setup = Start-Process .\Zoomies-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
-                  if ($setup.ExitCode -ne 0) { throw "the installer exited $($setup.ExitCode)" }
+                  $sum = (Get-FileHash Zoomies-Setup.exe -Algorithm SHA256).Hash.ToLower()
+                  "$sum  Zoomies-Setup.exe" | Out-File SHA256SUMS -Encoding ascii
+                  $server = Start-Process bun -ArgumentList '-e', '"Bun.serve({ port: 47612, fetch: (request) => new Response(Bun.file(`.${new URL(request.url).pathname}`)) })"' -PassThru
+                  Start-Sleep 3
+                  $env:ZOOMIES_RELEASES = 'http://localhost:47612'
+                  Get-Content -Raw ..\..\..\install.ps1 | Invoke-Expression
+                  Stop-Process $server.Id
+                  Start-Sleep 5
+                  if (-not (Get-Process Zoomies -ErrorAction SilentlyContinue)) { throw 'it did not start' }
+                  # The next step starts one of its own.
+                  Stop-Process -Name Zoomies -Force
             - name: An animal comes, and sees the windows
               shell: pwsh
               run: ./scripts/try-windows.ps1
