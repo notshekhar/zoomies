@@ -15,6 +15,11 @@ function Ask-Desktop([string] $question) {
     ConvertFrom-Json "$answer" -NoEnumerate
 }
 
+# The app has a window for the pet only while it is out. The port is smoke.ts's.
+function Test-Pet {
+    [bool]((Invoke-RestMethod 'http://127.0.0.1:47611/json') | Where-Object url -Like '*pet.html')
+}
+
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -Namespace Zoomies -Name Gdi -MemberDefinition @'
 [DllImport("user32.dll")] public static extern IntPtr GetDC(IntPtr window);
@@ -39,16 +44,11 @@ Start-Sleep 5
 if (-not (Ask-Desktop 'windows').Count) { throw 'it sees no window' }
 if (Ask-Desktop 'fullScreen') { throw 'it takes an ordinary window for a full-screen one' }
 
-$smoke = Start-Job { Set-Location $using:app; bun smoke.ts "$using:zoomies\Zoomies.exe" 10 2>&1 }
-foreach ($number in 1..4) {
-    Start-Sleep 4
+$smoke = Start-Job { Set-Location $using:app; bun smoke.ts "$using:zoomies\Zoomies.exe" 30 2>&1 }
+foreach ($number in 1..2) {
+    Start-Sleep 5
     Save-Screen "$app\release\screen-$number.png"
 }
-# A job is "Completed" even when the program in it failed, so its words decide.
-$said = $smoke | Wait-Job | Receive-Job | Out-String
-Write-Host $said
-if ($said -notmatch 'there is an animal') { throw 'no animal came' }
-if ($said -match 'cannot see the desktop') { throw 'the app itself could not load the addon' }
 
 $film = Start-Process pwsh -PassThru -ArgumentList '-NoProfile', '-Command', @'
 Add-Type -AssemblyName System.Windows.Forms
@@ -56,7 +56,20 @@ $form = New-Object System.Windows.Forms.Form -Property @{ FormBorderStyle = 'Non
 $form.Add_Shown({ $form.Activate() })
 [void]$form.ShowDialog()
 '@
-Start-Sleep 6
+Start-Sleep 7
 $isFullScreen = Ask-Desktop 'fullScreen'
+$isThereInFilm = Test-Pet
 Stop-Process $film.Id
+Start-Sleep 5
+$isBack = Test-Pet
+Save-Screen "$app\release\screen-3.png"
+Write-Host "there during the film: $isThereInFilm, back after it: $isBack"
+
+# A job is "Completed" even when the program in it failed, so its words decide.
+$said = $smoke | Wait-Job | Receive-Job | Out-String
+Write-Host $said
+if ($said -notmatch 'there is an animal') { throw 'no animal came' }
+if ($said -match 'cannot see the desktop') { throw 'the app itself could not load the addon' }
 if (-not $isFullScreen) { throw 'it does not notice a full-screen program' }
+if ($isThereInFilm) { throw 'it stays in front of a film' }
+if (-not $isBack) { throw 'it does not come back after the film' }
