@@ -15,13 +15,22 @@ function Ask-Desktop([string] $question) {
     ConvertFrom-Json "$answer" -NoEnumerate
 }
 
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -Namespace Zoomies -Name Gdi -MemberDefinition @'
+[DllImport("user32.dll")] public static extern IntPtr GetDC(IntPtr window);
+[DllImport("gdi32.dll")] public static extern bool BitBlt(IntPtr to, int x, int y, int width, int height, IntPtr from, int fromX, int fromY, uint how);
+'@
+
 function Save-Screen([string] $path) {
-    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    # SRCCOPY and CAPTUREBLT: a see-through window, like the pet's, is only in
+    # the picture when asked for, and .NET's own CopyFromScreen cannot ask.
+    $everything = 0x40CC0020
     $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-    # A see-through window, like the pet's, is only in the picture when asked for.
-    $everything = [System.Drawing.CopyPixelOperation]::SourceCopy -bor [System.Drawing.CopyPixelOperation]::CaptureBlt
     $picture = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
-    [System.Drawing.Graphics]::FromImage($picture).CopyFromScreen(0, 0, 0, 0, $picture.Size, $everything)
+    $graphics = [System.Drawing.Graphics]::FromImage($picture)
+    $ink = $graphics.GetHdc()
+    [void][Zoomies.Gdi]::BitBlt($ink, 0, 0, $screen.Width, $screen.Height, [Zoomies.Gdi]::GetDC([IntPtr]::Zero), 0, 0, $everything)
+    $graphics.ReleaseHdc($ink)
     $picture.Save($path)
 }
 
