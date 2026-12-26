@@ -65,8 +65,10 @@ const app = Bun.spawn([program, `--remote-debugging-port=${PORT}`], { env: { ...
 const place = await waitForPet();
 console.log(place ? `✓ there is an animal on the screen, at ${place}` : "✗ no animal came");
 if (place) await Bun.sleep(Number(goesOn) * 1000);
+const isStillThere = app.exitCode === null;
+if (!isStillThere) console.log(`✗ the app went away by itself (${app.exitCode})`);
 app.kill();
 await app.exited;
 // Windows lets go of an app's files a moment after it is gone.
 await rm(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
-process.exit(place ? 0 : 1);
+process.exit(place && isStillThere ? 0 : 1);
