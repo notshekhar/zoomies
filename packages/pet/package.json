@@ -1,0 +1,23 @@
+{
+    "name": "@oren/pet",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "//exports": "engine, draw and overlay run in a page; shell runs in Electron's main process, but for shell/bridge, which is for a preload.",
+    "exports": {
+        "./*": "./src/*.ts"
+    },
+    "scripts": {
+        "typecheck": "bun check",
+        "test": "CI=false bun test --isolate=modules --timeout 40000 src"
+    },
+    "dependencies": {
+        "@fontsource-variable/dm-sans": "^5.2.8",
+        "@oren/packaging": "workspace:*"
+    },
+    "devDependencies": {
+        "@types/node": "^26.1.1",
+        "bun-types": "1.5.0",
+        "electron": "40.10.6"
+    }
+}

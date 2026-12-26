@@ -1,0 +1,20 @@
+{
+    "name": "zoomies-monorepo",
+    "private": true,
+    "type": "module",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "//trustedDependencies": "bun skips postinstall scripts unless a package is listed here; electron needs its postinstall to fetch the binary.",
+    "trustedDependencies": [
+        "electron"
+    ],
+    "scripts": {
+        "dev": "bun run --filter @oren/zoomies dev",
+        "package": "bun run --filter @oren/zoomies package",
+        "typecheck": "bun run --filter '*' typecheck",
+        "test": "bun run typecheck && bun run --filter '*' test"
+    },
+    "packageManager": "bun@1.5.0"
+}

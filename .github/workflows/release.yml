@@ -1,0 +1,107 @@
+name: release
+run-name: release ${{ github.ref_name }}
+
+# A tag vX.Y.Z is released. Started by hand it only builds and tries everything.
+on:
+    push:
+        tags:
+            - "v*.*.*"
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - name: Tag matches the app's version
+              if: github.ref_type == 'tag'
+              run: |
+                  have="v$(jq -r .version apps/zoomies/package.json)"
+                  [ "$have" = "$GITHUB_REF_NAME" ] || { echo "apps/zoomies is $have, and the tag is $GITHUB_REF_NAME" >&2; exit 1; }
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.5.0
+            - run: bun install --frozen-lockfile
+            - run: bun run test
+
+    mac:
+        runs-on: macos-15
+        steps:
+            - uses: actions/checkout@v4
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.5.0
+            - run: bun install --frozen-lockfile
+            - name: Package
+              working-directory: apps/zoomies
+              run: bun package.ts darwin-arm64 && bun package.ts darwin-x64
+            - name: Both are what they say
+              working-directory: apps/zoomies/release
+              run: |
+                  file Zoomies-darwin-arm64/Zoomies.app/Contents/MacOS/Zoomies | grep "executable arm64"
+                  file Zoomies-darwin-x64/Zoomies.app/Contents/MacOS/Zoomies | grep "executable x86_64"
+            - name: An animal comes
+              working-directory: apps/zoomies
+              run: bun smoke.ts release/Zoomies-darwin-arm64/Zoomies.app/Contents/MacOS/Zoomies
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: zoomies-mac
+                  path: apps/zoomies/release/zoomies-darwin-*.zip
+                  if-no-files-found: error
+
+    windows:
+        runs-on: windows-latest
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - uses: actions/checkout@v4
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.5.0
+            - run: bun install --frozen-lockfile
+            - run: choco install innosetup --no-progress -y
+            - name: Package
+              working-directory: apps/zoomies
+              run: bun package.ts win32-x64
+            # What people get: installed, not only built.
+            - name: Install
+              working-directory: apps/zoomies/release
+              shell: pwsh
+              run: |
+                  $setup = Start-Process .\Zoomies-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+                  if ($setup.ExitCode -ne 0) { throw "the installer exited $($setup.ExitCode)" }
+            - name: An animal comes, and sees the windows
+              shell: pwsh
+              run: ./scripts/try-windows.ps1
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: windows-screen
+                  path: apps/zoomies/release/screen.png
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: zoomies-windows
+                  path: apps/zoomies/release/Zoomies-Setup.exe
+                  if-no-files-found: error
+
+    release:
+        if: github.ref_type == 'tag'
+        needs: [check, mac, windows]
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/download-artifact@v4
+              with:
+                  pattern: zoomies-*
+                  path: release
+                  merge-multiple: true
+            - name: Release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  (cd release && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+                  gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Zoomies $GITHUB_REF_NAME" --notes-file "notes/$GITHUB_REF_NAME.md"
