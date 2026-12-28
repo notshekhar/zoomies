@@ -34,7 +34,6 @@ cd "$app"
 cd apps/zoomies
 "$bun" link pet-engine >/dev/null
 
-command -v zig >/dev/null || { export ZOOMIES_DEAF=1; echo "No Zig here, so they will not hear music. All else works."; }
 
 export ZOOMIES_HOME="${ZOOMIES_HOME:-$HOME/.zoomies-local}"
 if [ ! -f "$ZOOMIES_HOME/settings.json" ]; then
@@ -45,4 +44,12 @@ JSON
 fi
 
 echo "Look for the paw in the menu bar. Ctrl+C here ends it."
-exec "$bun" run dev
+if command -v zig >/dev/null; then
+  exec "$bun" run dev
+fi
+# Their ears need Zig. Without it: the same build, from a copy of it that leaves them out.
+echo "No Zig here, so they will not hear music. All else works."
+trap 'rm -f build.local.ts' EXIT
+sed 's/petAddons()\.map/petAddons().filter(({ language }) => language !== "zig").map/' build.ts > build.local.ts
+"$bun" build.local.ts
+node_modules/.bin/electron .
