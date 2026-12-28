@@ -93,9 +93,6 @@ bun run test       # types and tests
 bun run package    # apps/zoomies/release
 ```
 
-With a copy of pet-engine beside this folder, `scripts/run-local.sh` starts the app
-with the animals from there. It does not need Zig.
-
 This is the app. The animals are
 [pet-engine](https://github.com/notshekhar/pet-engine), and live in
 [oren](https://github.com/notshekhar/oren) too.
