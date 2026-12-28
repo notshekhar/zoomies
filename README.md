@@ -35,10 +35,10 @@ Then look for the paw in the menu bar or next to the clock.
 
 ## What they do
 
-- **Twenty-eight animals**, up to ten at once: eight cats, a shiba, a corgi, a
+- **Thirty animals**, up to ten at once: eight cats, a shiba, a corgi, a
   dachshund, a rabbit, a fox and a red panda, and from the zoo and the farm a
   lion, tiger, panther, wolf, giraffe, zebra, horse, elephant, cow, pig, sheep,
-  panda, raccoon and rat. Each has a character of its own.
+  panda, raccoon, rat, capybara and koala. Each has a character of its own.
 - **They hear what your computer plays** (Windows, and macOS 14.2 or newer): they
   dance to your music and hide from a horror film. macOS asks you first, and you
   can turn it off. It never uses the microphone, and nothing is recorded.
@@ -46,6 +46,9 @@ Then look for the paw in the menu bar or next to the clock.
   Off until you switch it on.
 - **They know each other.** They say hello, play tag, wash each other, nap in a
   pile, and some of them do not get along.
+- **The capybara is everybody's friend.** It soaks in a hot spring with a yuzu on
+  its head, and whoever is small enough climbs on its back for a nap. The koala
+  does that too, when it is not asleep in its tree.
 - **They are bodies, not animations.** Pick one up and throw it: it hits the
   walls, falls, and lands on its feet. The others watch it go by, or run.
 - **They live on your windows.** Move a window and whoever sits on it notices.
@@ -89,6 +92,9 @@ bun run dev        # start it
 bun run test       # types and tests
 bun run package    # apps/zoomies/release
 ```
+
+With a copy of pet-engine beside this folder, `scripts/run-local.sh` starts the app
+with the animals from there. It does not need Zig.
 
 This is the app. The animals are
 [pet-engine](https://github.com/notshekhar/pet-engine), and live in

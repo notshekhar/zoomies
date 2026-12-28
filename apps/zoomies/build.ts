@@ -16,6 +16,10 @@ async function bundle(options: Parameters<typeof Bun.build>[0]): Promise<void> {
 const bundleForElectron = (entry: string, folder: string): Promise<void> =>
   bundle({ entrypoints: [join(here, "src", entry)], outdir: join(dist, folder), target: "node", format: "cjs", naming: "index.cjs", external: ["electron"] });
 
+// Trying things out needs no Zig: without their ears the pets hear nothing, and all else is as it was. A release has to have them.
+const isDeaf = process.env["ZOOMIES_DEAF"] === "1";
+const addons = petAddons().filter(({ language }) => !(isDeaf && language === "zig"));
+
 await rm(dist, { recursive: true, force: true });
 await mkdir(join(dist, "native"), { recursive: true });
 await Promise.all([
@@ -24,5 +28,5 @@ await Promise.all([
   bundle({ entrypoints: ["pet.html", "settings.html"].map((page) => join(here, "src", "pages", page)), outdir: join(dist, "pages"), target: "browser", minify: true, publicPath: "./" }),
   cp(join(here, "assets"), join(dist, "assets"), { recursive: true }),
   // Each system's build runs on that system, so it compiles wherever it is needed.
-  ...petAddons().map((addon) => compileNodeAddon(addon, join(dist, "native"))),
+  ...addons.map((addon) => compileNodeAddon(addon, join(dist, "native"))),
 ]);
