@@ -40,7 +40,7 @@ export ZOOMIES_HOME="${ZOOMIES_HOME:-$HOME/.zoomies-local}"
 if [ ! -f "$ZOOMIES_HOME/settings.json" ]; then
   mkdir -p "$ZOOMIES_HOME"
   cat > "$ZOOMIES_HOME/settings.json" <<'JSON'
-{ "pet.on": true, "pet.kind": "capybara", "pet.friends": ["koala", "ginger"], "pet.size": "large", "pet.hears": false }
+{ "pet.on": true, "pet.kind": "capybara", "pet.friends": ["koala", "ginger"], "pet.size": "large", "pet.hears": false, "pet.speaks": true }
 JSON
 fi
 
