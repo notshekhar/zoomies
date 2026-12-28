@@ -2,13 +2,16 @@ import { contextBridge, ipcRenderer } from "electron";
 
 import { petBridge } from "pet-engine/desktop/bridge";
 
-import { DEV_BUILD_FLAG, LOGIN_CHANNELS, type ZoomiesBridge } from "./settingsBridge";
+import { APP_CHANNELS, DEV_BUILD_FLAG, type ZoomiesBridge } from "./settingsBridge";
 
 const bridge: ZoomiesBridge = {
   pet: petBridge(process.argv.includes(DEV_BUILD_FLAG)),
-  login: {
-    read: () => ipcRenderer.invoke(LOGIN_CHANNELS.read),
-    set: (isOn) => ipcRenderer.invoke(LOGIN_CHANNELS.set, isOn),
+  app: {
+    version: () => ipcRenderer.invoke(APP_CHANNELS.version),
+    opensAtLogin: () => ipcRenderer.invoke(APP_CHANNELS.readLogin),
+    openAtLogin: (isOn) => ipcRenderer.invoke(APP_CHANNELS.setLogin, isOn),
+    surprise: () => ipcRenderer.invoke(APP_CHANNELS.surprise),
+    draw: () => ipcRenderer.invoke(APP_CHANNELS.draw),
   },
 };
 contextBridge.exposeInMainWorld("zoomies", bridge);

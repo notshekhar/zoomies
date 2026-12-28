@@ -4,11 +4,11 @@ import { app, BrowserWindow, ipcMain, screen } from "electron";
 import type { PetPage } from "pet-engine/desktop/window";
 
 import type { LoginItem } from "./loginItem";
-import { LOGIN_CHANNELS } from "./settingsBridge";
+import { APP_CHANNELS } from "./settingsBridge";
 
 /** The page scrolls, so only its height is yours to change. */
-const WIDTH = 520;
-const HEIGHT = { least: 420, wanted: 820 };
+const WIDTH = 440;
+const HEIGHT = { least: 360, wanted: 760 };
 
 /** As high as it wants to be, or as the screen has room for under its title bar. */
 const heightHere = (): number => Math.min(HEIGHT.wanted, screen.getPrimaryDisplay().workAreaSize.height - 40);
@@ -21,14 +21,24 @@ function showOnThisDesktop(window: BrowserWindow): void {
   window.setVisibleOnAllWorkspaces(false, { skipTransformProcessType: true });
 }
 
+/** What the page can ask of the app, besides the pet's own settings. */
+export interface SettingsWindowDeps {
+  readonly login: LoginItem;
+  readonly surprise: () => void;
+  readonly draw: () => void;
+}
+
 export class SettingsWindow {
   readonly #page: PetPage;
   #window: BrowserWindow | null = null;
 
-  constructor(page: PetPage, login: LoginItem) {
+  constructor(page: PetPage, { login, surprise, draw }: SettingsWindowDeps) {
     this.#page = page;
-    ipcMain.handle(LOGIN_CHANNELS.read, () => (login.canChange ? login.isOn : null));
-    ipcMain.handle(LOGIN_CHANNELS.set, (_event, isOn: boolean) => login.set(isOn));
+    ipcMain.handle(APP_CHANNELS.version, () => app.getVersion());
+    ipcMain.handle(APP_CHANNELS.readLogin, () => (login.canChange ? login.isOn : null));
+    ipcMain.handle(APP_CHANNELS.setLogin, (_event, isOn: boolean) => login.set(isOn));
+    ipcMain.handle(APP_CHANNELS.surprise, surprise);
+    ipcMain.handle(APP_CHANNELS.draw, draw);
   }
 
   /** In front of everything, wherever it was: covered, minimized or on another desktop. */

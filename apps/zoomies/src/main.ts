@@ -3,6 +3,7 @@ import { app, Menu } from "electron";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import type { SurpriseName } from "pet-engine";
 import { PET_CHANNELS } from "pet-engine/desktop/channels";
 import { openDesktop } from "pet-engine/desktop/desktop";
 import { DesktopPet } from "pet-engine/desktop/desktopPet";
@@ -28,7 +29,9 @@ function start(): void {
   const settings = new PetSettingsStore(file, { isDevBuild: !app.isPackaged, atFirst: AT_FIRST });
   const login = new LoginItem();
   const ears = openEars(join(dist, "native", "ears.node"));
-  const settingsWindow = new SettingsWindow({ url: pageUrl("settings.html"), ...preload }, login);
+  const surprise = (name?: SurpriseName): void => pet.tell({ kind: "surprise", ...(name && { name }) });
+  const draw = (): void => pet.tell({ kind: "draw" });
+  const settingsWindow = new SettingsWindow({ url: pageUrl("settings.html"), ...preload }, { login, surprise: () => surprise(), draw });
   const pet = new DesktopPet({
     settings,
     desktop: openDesktop(join(dist, "native", "desktop.node")),
@@ -47,8 +50,8 @@ function start(): void {
     login,
     assets: join(dist, "assets"),
     openSettings: () => settingsWindow.open(),
-    surprise: (name) => pet.tell({ kind: "surprise", ...(name && { name }) }),
-    drawSurfaces: () => pet.tell({ kind: "draw" }),
+    surprise,
+    drawSurfaces: draw,
   });
 
   // Its window has a frame there, and the menu in it would be Electron's own.

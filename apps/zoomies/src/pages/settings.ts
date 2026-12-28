@@ -7,13 +7,15 @@ import "../settingsBridge";
 import { type Control, choice, element, row, toggle } from "./controls";
 import { LivePets } from "./livePets";
 
-const { pet, login } = window.zoomies;
+const { pet, app } = window.zoomies;
 
 /** In CSS pixels, as in settings.css. */
-const PORTRAIT_SIZE = 46;
+const PORTRAIT_SIZE = 38;
 
 /** What it lives on. */
 const HOME = navigator.userAgent.includes("Windows") ? "taskbar" : "Dock";
+/** Only a Mac's window has its buttons on the page. */
+document.documentElement.classList.toggle("has-frame", !navigator.userAgent.includes("Mac"));
 
 const change = (changes: Partial<PetSettings>): void => void pet.save(changes);
 const find = (selector: string): HTMLElement => document.querySelector<HTMLElement>(selector)!;
@@ -41,31 +43,46 @@ function animalPicker(settings: PetSettings): Control<PetSettings> {
   };
 }
 
+function button(title: string, onClick: () => void): HTMLButtonElement {
+  const made = element("button", { type: "button", class: "do" }, title);
+  made.addEventListener("click", onClick);
+  return made;
+}
+
 function petRows(canHear: boolean): Control<PetSettings> {
   const on = toggle("On the screen", (isOn) => change({ on: isOn }));
+  const size = choice("Size", PET_SIZES, (picked) => change({ size: picked }));
   const follows = toggle("Follow the mouse", (followsCursor) => change({ followsCursor }));
   const cage = toggle("Lock them in", (inCage) => change({ inCage }));
   const hears = toggle("React to sounds", (isOn) => change({ hears: isOn }));
   const speaks = toggle("Let them be heard", (isOn) => change({ speaks: isOn }));
-  const size = choice("Size", PET_SIZES, (picked) => change({ size: picked }));
+  const surfaces = toggle("Show what they stand on", (showsSurfaces) => change({ showsSurfaces }));
   const bones = toggle("Show the bones", (showsSkeleton) => change({ showsSkeleton }));
-  find("#rows").append(
-    row("On the screen", `It lives on the ${HOME} and the tops of your windows. Pick it up, throw it: it lands on its feet.`, on.box),
-    row("Follow the mouse", "It runs after your mouse instead of wandering about.", follows.box),
-    row("Lock them in", "They run home, and a cage comes down over them. Click its lock, and they are out.", cage.box),
-    ...(canHear ? [row("React to sounds", "They hear what your computer plays: they dance, look where it comes from, and hide from a horror film. A Mac asks you once. Nothing is recorded or sent, and never your microphone.", hears.box)] : []),
-    row("Let them be heard", "Now and then a soft meow, moo or roar. Never while they hear music or somebody talking.", speaks.box),
+  const surprise = button("Surprise", () => void app.surprise());
+  const draw = button("Draw", () => void app.draw());
+  find("#living").append(
+    row("On the screen", `On the ${HOME} and the tops of your windows. Throw one: it lands on its feet.`, on.box),
     row("Size", "", size.box),
+    row("Follow the mouse", "", follows.box),
+    row("Lock them in", "Click the cage's lock, and they are out.", cage.box),
+    ...(canHear ? [row("React to sounds", "They dance to what your computer plays. Never the microphone, and nothing is recorded.", hears.box)] : []),
+    row("Let them be heard", "Now and then a soft meow, moo or roar.", speaks.box),
+    row("Surprise them", "A tornado, a treat, a visit from far away.", surprise),
+    row("Your own floors and boxes", "Draw on the screen, and they can stand on it.", draw),
+    row("Show what they stand on", "", surfaces.box),
     ...(pet.isDevBuild ? [row("Show the bones", "Only when run from source.", bones.box)] : []),
   );
   return (settings) => {
+    const isFree = settings.on && !settings.followsCursor && !settings.inCage;
     on.show(settings.on);
+    size.show(settings.size);
     follows.show(settings.followsCursor, !settings.on);
     cage.show(settings.inCage, !settings.on);
     hears.show(settings.hears, !settings.on || settings.followsCursor);
     speaks.show(settings.speaks, !settings.on);
-    size.show(settings.size);
+    surfaces.show(settings.showsSurfaces, !settings.on);
     bones.show(settings.showsSkeleton, !settings.on);
+    surprise.disabled = draw.disabled = !isFree;
   };
 }
 
@@ -88,15 +105,15 @@ function words(): Control<PetSettings> {
   };
 }
 
-async function addLoginRow(): Promise<void> {
-  const isOn = await login.read();
-  if (isOn === null) return;
+/** What the app itself does, and not its pets. */
+async function addAppRows(): Promise<void> {
+  const [isOn, version] = await Promise.all([app.opensAtLogin(), app.version()]);
   const opens = toggle("Open at login", (on) => {
-    void login.set(on);
+    void app.openAtLogin(on);
     opens.show(on);
   });
-  opens.show(isOn);
-  find("#rows").append(row("Open at login", "", opens.box));
+  opens.show(isOn === true);
+  find("#app").append(...(isOn === null ? [] : [row("Open at login", "", opens.box)]), row(`Version ${version}`, "", element("span")));
 }
 
 async function start(): Promise<void> {
@@ -110,7 +127,7 @@ async function start(): Promise<void> {
   const show = (now: PetSettings): void => controls.forEach((control) => control(now));
   show(settings);
   pet.onSettings(show);
-  await addLoginRow();
+  await addAppRows();
 }
 
 void start();

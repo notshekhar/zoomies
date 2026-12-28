@@ -61,7 +61,7 @@ export class PetMenu {
       { label: "Surprise them", enabled: on && !followsCursor && !inCage, submenu: [{ label: "Anything", click: () => surprise() }, { type: "separator" }, ...SURPRISES.map(([name, label]) => ({ label, click: () => surprise(name) }))] },
       { label: "Pets", submenu: this.#pets() },
       { label: "Size", submenu: PET_SIZES.map((value) => ({ label: capitalized(value), type: "radio", checked: value === size, click: () => settings.save({ size: value }) })) },
-      { label: "Debug", submenu: this.#debug() },
+      { label: "Floors", submenu: this.#floors() },
       { type: "separator" },
       ...(login.canChange ? [{ label: "Open at login", type: "checkbox", checked: login.isOn, click: () => this.#toggleLogin() } as const, { type: "separator" } as const] : []),
       { label: `Quit ${app.getName()}`, accelerator: "CmdOrCtrl+Q", click: () => app.quit() },
@@ -69,13 +69,13 @@ export class PetMenu {
   }
 
   /** For whoever wonders what they stand on, or wants to give them something else. */
-  #debug(): MenuItemConstructorOptions[] {
+  #floors(): MenuItemConstructorOptions[] {
     const { settings, drawSurfaces } = this.#deps;
     const { on, followsCursor, inCage, showsSurfaces } = settings.current;
     return [
-      { label: "Show surfaces", type: "checkbox", checked: showsSurfaces, enabled: on, click: () => settings.save({ showsSurfaces: !showsSurfaces }) },
       // Nobody stands on them while they follow the mouse or sit in the cage.
-      { label: "Draw floors and boxes…", enabled: on && !followsCursor && !inCage, click: drawSurfaces },
+      { label: "Draw floors and boxes", enabled: on && !followsCursor && !inCage, click: drawSurfaces },
+      { label: "Show what they stand on", type: "checkbox", checked: showsSurfaces, enabled: on, click: () => settings.save({ showsSurfaces: !showsSurfaces }) },
     ];
   }
 

@@ -35,10 +35,11 @@ Then look for the paw in the menu bar or next to the clock.
 
 ## What they do
 
-- **Twenty-eight animals**, up to ten at once: eight cats, a shiba, a corgi, a
-  dachshund, a rabbit, a fox and a red panda, and from the zoo and the farm a
-  lion, tiger, panther, wolf, giraffe, zebra, horse, elephant, cow, pig, sheep,
-  panda, raccoon and rat. Each has a character of its own.
+- **Thirty-eight animals**, up to ten at once: eight cats, a shiba, a corgi, a
+  dachshund, a rabbit, a fox and a red panda, from the zoo and the farm a lion,
+  tiger, panther, wolf, giraffe, zebra, horse, elephant, cow, pig, sheep, panda,
+  raccoon, rat, koala, capybara, tortoise and gecko, and six from other planets.
+  Each has a character of its own.
 - **They hear what your computer plays** (Windows, and macOS 14.2 or newer): they
   dance to your music and hide from a horror film. macOS asks you first, and you
   can turn it off. It never uses the microphone, and nothing is recorded.
@@ -48,11 +49,17 @@ Then look for the paw in the menu bar or next to the clock.
   pile, and some of them do not get along.
 - **They are bodies, not animations.** Pick one up and throw it: it hits the
   walls, falls, and lands on its feet. The others watch it go by, or run.
-- **They live on your windows.** Move a window and whoever sits on it notices.
+- **They live on your windows**, on every screen you have. Move a window and
+  whoever sits on it notices.
+- **You can build for them**: draw floors, stairs, towers and boxes of wood,
+  grass, stone, clouds or candy. Put one in a box and it stays there until you
+  take it out.
 - **Something happens now and then**: a tornado, a UFO, a treat that everybody
   wants, and more that you can find out yourself.
 - **They stay out of the way.** Clicks go through to what is below them, and on
   Windows they leave while a film or a game fills the screen.
+
+![Animals from other planets on a wooden tower, grass stairs, a cloud and a candy box](branding/planets.png)
 
 <p align="center"><img src="branding/settings.png" width="440" alt="The Zoomies window, where you pick your animals"></p>
 

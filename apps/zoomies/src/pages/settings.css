@@ -1,58 +1,74 @@
 @import "@fontsource-variable/dm-sans/index.css";
 
+/* oren's colours and controls (oren/apps/web/src/index.css, components/ui). */
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#fbf7f1, #1b1917);
-  --card: light-dark(#ffffff, #26231f);
-  --ink: light-dark(#2b2520, #f1ebe3);
-  --quiet: light-dark(#8a7f73, #9b9186);
-  --line: light-dark(rgb(70 45 20 / 0.1), rgb(255 240 220 / 0.09));
-  --ginger: #e07b39;
+  --background: light-dark(#ffffff, #181818);
+  --raised: light-dark(#fafafa, #1e1e1e);
+  --foreground: light-dark(#27272a, #e6e6e6);
+  --muted-foreground: light-dark(#52525b, #a8a8a8);
+  --faint: color-mix(in srgb, var(--muted-foreground) 75%, transparent);
+  --accent: light-dark(#f4f4f5, rgb(255 255 255 / 0.07));
+  --hover: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.035));
+  --border: light-dark(#e4e4e7, rgb(255 255 255 / 0.07));
+  --track: light-dark(#e4e4e7, rgb(255 255 255 / 0.12));
+  --input: light-dark(#d4d4d8, rgb(255 255 255 / 0.12));
+  --primary: light-dark(oklch(0.488 0.217 264), #4f8ff7);
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 body {
-  display: flex; flex-direction: column; color: var(--ink); background: var(--paper);
+  display: flex; flex-direction: column; color: var(--foreground); background: var(--background);
   font: 13px/18px "DM Sans Variable", -apple-system, system-ui, sans-serif;
   user-select: none; -webkit-user-select: none; -webkit-font-smoothing: antialiased;
 }
 
-/* Its shelf. The window is moved by it, too. */
-#home { position: relative; flex: none; height: 168px; overflow: hidden; background: linear-gradient(#ffd9ad, #ffeed8); -webkit-app-region: drag; }
+/* The window is moved by the bar and by the shelf. */
+#bar, #home { -webkit-app-region: drag; }
+#bar { flex: none; height: 33px; display: grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--muted-foreground); border-bottom: 1px solid var(--border); }
+/* Windows puts a bar of its own there. */
+.has-frame #bar { display: none; }
+#home { position: relative; flex: none; height: 116px; overflow: hidden; background: var(--raised); border-bottom: 1px solid var(--border); }
 #home canvas { position: absolute; top: 0; left: 0; pointer-events: none; }
-main { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable both-edges; padding: 18px 14px 20px; border-top: 3px solid var(--ginger); }
-main::-webkit-scrollbar { width: 8px; }
-main::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 4px; background: var(--quiet) content-box; }
 
-h1 { font-size: 21px; line-height: 26px; font-weight: 700; letter-spacing: -0.02em; }
+main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 10px 14px; }
+main::-webkit-scrollbar { width: 6px; }
+main::-webkit-scrollbar-thumb { border-radius: 3px; background: light-dark(rgb(217 217 217), rgb(140 140 140 / 0.4)); }
+
+header { padding: 0 8px 8px; }
+h1 { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; }
 /* Room for two lines, so that nothing under it moves from one animal to the next. */
-header p { min-height: 36px; color: var(--quiet); }
+header p { min-height: 32px; font-size: 12px; line-height: 16px; color: var(--faint); }
 
-#animals { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 14px -6px 16px; }
-#animals button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 5px; border-radius: 12px; font-size: 11px; line-height: 14px; color: var(--quiet); }
-#animals canvas { width: 46px; height: 46px; border-radius: 50%; background: var(--line); }
-#animals button:hover { color: var(--ink); }
-#animals button[aria-checked="true"] { color: var(--ink); font-weight: 600; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ginger); }
+#animals { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+#animals button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 4px; border-radius: 8px; font-size: 10.5px; line-height: 13px; letter-spacing: -0.02em; color: var(--muted-foreground); }
+#animals canvas { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); }
+#animals button:hover:not(:disabled) { color: var(--foreground); background: var(--hover); }
+#animals button[aria-checked="true"] { font-weight: 500; color: var(--foreground); background: var(--accent); box-shadow: inset 0 0 0 1px var(--border); }
 
-#rows { padding: 2px 14px; border-radius: 14px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
-.row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; padding: 9px 0; }
-.row + .row { border-top: 1px solid var(--line); }
-.row b { font-weight: 600; }
-.row p { font-size: 12px; line-height: 16px; color: var(--quiet); }
+section { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+h2 { padding: 0 8px 4px; font-size: 11px; line-height: 16px; font-weight: 500; color: var(--faint); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; padding: 5px 8px; border-radius: 8px; }
+.row:hover { background: var(--hover); }
+.row b { font-weight: 500; letter-spacing: -0.005em; }
+.row p { font-size: 11.5px; line-height: 15px; color: var(--faint); }
 
 button { padding: 0; border: 0; font: inherit; color: inherit; background: none; cursor: pointer; outline: none; }
-button:focus-visible { box-shadow: 0 0 0 2px var(--ginger); }
-button:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible { outline: 1px solid var(--primary); outline-offset: 2px; }
+button:disabled { opacity: 0.5; cursor: default; }
 
-.switch { flex: none; position: relative; width: 38px; height: 22px; border-radius: 11px; background: light-dark(#d9d0c5, #4a443d); transition: background 0.18s; }
-.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); transition: transform 0.18s; }
-.switch[aria-checked="true"] { background: var(--ginger); }
-.switch[aria-checked="true"]::after { transform: translateX(16px); }
+.switch { flex: none; width: 26px; height: 14px; padding: 2px; border-radius: 2px; background: var(--track); transition: background 0.2s ease-out; }
+.switch::after { content: ""; display: block; width: 10px; height: 10px; border-radius: 1px; background: var(--muted-foreground); transition: transform 0.2s ease-out, background 0.2s ease-out; }
+.switch[aria-checked="true"] { background: var(--primary); }
+.switch[aria-checked="true"]::after { background: var(--background); transform: translateX(12px); }
 
-.choice { flex: none; display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--line); }
-.choice button { padding: 3px 11px; border-radius: 7px; text-transform: capitalize; color: var(--quiet); }
-.choice button[aria-checked="true"] { color: var(--ink); font-weight: 600; background: var(--paper); box-shadow: 0 1px 2px rgb(0 0 0 / 0.14); }
+.do { flex: none; height: 24px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--input); }
+.do:hover:not(:disabled) { background: var(--accent); }
+.do.is-wanted { color: #fff; background: var(--primary); box-shadow: none; }
 
-@media (prefers-color-scheme: dark) {
-  #home { background: linear-gradient(#2b2a45, #6a4a5c); }
-}
+.choice { flex: none; display: flex; gap: 1px; padding: 2px; border-radius: 7px; background: var(--accent); }
+.choice button { height: 20px; padding: 0 9px; border-radius: 5px; font-size: 12px; text-transform: capitalize; color: var(--muted-foreground); }
+.choice button:hover { color: var(--foreground); }
+.choice button[aria-checked="true"] { font-weight: 500; color: var(--foreground); background: var(--background); box-shadow: 0 0 0 1px var(--border); }
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }

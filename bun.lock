@@ -7,12 +7,12 @@
     },
     "apps/zoomies": {
       "name": "@oren/zoomies",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "dependencies": {
         "@fontsource-variable/dm-sans": "^5.2.8",
         "@oren/packaging": "workspace:*",
         "electron": "40.10.6",
-        "pet-engine": "github:notshekhar/pet-engine#v0.2.1",
+        "pet-engine": "github:notshekhar/pet-engine#v0.3.0",
       },
       "devDependencies": {
         "@electron/packager": "^20.2.0",
@@ -118,7 +118,7 @@
 
     "pe-library": ["pe-library@1.0.1", "", {}, "sha512-nh39Mo1eGWmZS7y+mK/dQIqg7S1lp38DpRxkyoHf0ZcUs/HDc+yyTjuOtTvSMZHmfSLuSQaX945u05Y2Q6UWZg=="],
 
-    "pet-engine": ["pet-engine@github:notshekhar/pet-engine#aec5a3a", { "peerDependencies": { "electron": ">=40" }, "optionalPeers": ["electron"] }, "notshekhar-pet-engine-aec5a3a", "sha512-9jbL3KO97NdROZCdyLKU/Yw0pzH4EpBHXINAX+DFkwZW5Oz9N+kYDDFGB994IXU4KR8D2hMrExo1h31e6W9KyQ=="],
+    "pet-engine": ["pet-engine@github:notshekhar/pet-engine#8fb73fc", { "peerDependencies": { "electron": ">=40" }, "optionalPeers": ["electron"] }, "notshekhar-pet-engine-8fb73fc", "sha512-S8ImhukcM3nWUsK/gJweI3kBDmF/UrdscCDw+aNP8Ywohvac54/2GmzzSACnKG/fPbDZ/o1ZYWXbpsjngGAqxQ=="],
 
     "plist": ["plist@3.1.1", "", { "dependencies": { "@xmldom/xmldom": "^0.9.10", "base64-js": "^1.5.1", "xmlbuilder": "^15.1.1" } }, "sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA=="],
 

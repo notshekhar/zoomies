@@ -4,14 +4,19 @@ import type { PetBridge } from "pet-engine/desktop/protocol";
 /** How a preload is told that the app runs from source: it cannot ask `app.isPackaged`. */
 export const DEV_BUILD_FLAG = "--zoomies-dev-build";
 
-export const LOGIN_CHANNELS = { read: "login.read", set: "login.set" } as const;
+export const APP_CHANNELS = { version: "app.version", readLogin: "login.read", setLogin: "login.set", surprise: "app.surprise", draw: "app.draw" } as const;
 
 export interface ZoomiesBridge {
   readonly pet: PetBridge;
-  readonly login: {
+  readonly app: {
+    version(): Promise<string>;
     /** Null where it cannot be changed. */
-    read(): Promise<boolean | null>;
-    set(isOn: boolean): Promise<void>;
+    opensAtLogin(): Promise<boolean | null>;
+    openAtLogin(isOn: boolean): Promise<void>;
+    /** Whatever there is. */
+    surprise(): Promise<void>;
+    /** To begin with drawing floors and boxes, or to be done with it. */
+    draw(): Promise<void>;
   };
 }
 
