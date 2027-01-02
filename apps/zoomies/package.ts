@@ -4,18 +4,18 @@
  *     bun package.ts                 # this machine
  *     bun package.ts darwin-x64      # another Mac
  *
- * Output: release/zoomies-darwin-<arch>.zip, or release/Zoomies-Setup.exe on Windows.
+ * Output: release/zoomies-darwin-<arch>.zip, release/zoomies-linux-<arch>.tar.gz, or release/Zoomies-Setup.exe on Windows.
  */
 import { $ } from "bun";
 import { packager } from "@electron/packager";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { archiveApp } from "@oren/packaging/archive";
-import { signBundle, signingIdentityFromEnv } from "@oren/packaging/codesign";
-import { dropExtraLocales } from "@oren/packaging/locales";
-import { hostTarget, parseTarget, type Target } from "@oren/packaging/target";
-import { makeWindowsInstaller } from "@oren/packaging/windowsInstaller";
+import { archiveApp } from "@zoomies/packaging/archive";
+import { signBundle, signingIdentityFromEnv } from "@zoomies/packaging/codesign";
+import { dropExtraLocales } from "@zoomies/packaging/locales";
+import { hostTarget, parseTarget, type Target } from "@zoomies/packaging/target";
+import { makeWindowsInstaller } from "@zoomies/packaging/windowsInstaller";
 
 import { HEARING_INFO } from "pet-engine/desktop/addon";
 
@@ -28,7 +28,9 @@ const { productName, version, main, dependencies } = manifest;
 const slug = productName.toLowerCase();
 const DESCRIPTION = "A small animal that lives on your screen";
 
-const TARGETS = ["darwin-arm64", "darwin-x64", "win32-x64"];
+const TARGETS = ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64", "win32-x64"];
+
+const ICONS = { darwin: "icon.icns", linux: "icon.png", win32: "icon.ico" } as const;
 
 /** Everything is bundled into dist/, so the app is that and a package.json. */
 async function stageApp(): Promise<void> {
@@ -48,7 +50,9 @@ async function packageFor(target: Target): Promise<string> {
     appVersion: version,
     electronVersion: dependencies.electron,
     appBundleId: `dev.notshekhar.${slug}`,
-    icon: join(here, "assets", target.platform === "darwin" ? "icon.icns" : "icon.ico"),
+    icon: join(here, "assets", ICONS[target.platform]),
+    // A Linux program carries no icon of its own: install.sh takes this one for the application menu.
+    ...(target.platform === "linux" && { extraResource: [join(here, "assets", ICONS.linux)] }),
     // What Windows says about the program.
     win32metadata: { CompanyName: "notshekhar", FileDescription: productName, ProductName: productName },
     // It lives in the menu bar: no Dock icon, not even while it starts.
@@ -70,7 +74,7 @@ async function archive(appDir: string, target: Target): Promise<string> {
 }
 
 const target = process.argv[2] ? parseTarget(process.argv[2], TARGETS) : hostTarget(TARGETS);
-if ((target.platform === "win32") !== (process.platform === "win32")) throw new Error("Windows builds are made on Windows, and Mac builds on a Mac");
+if (target.platform !== process.platform) throw new Error("what the pets see and hear with is compiled on the system it is for, so its package is made there too");
 await $`bun build.ts`.cwd(here);
 await stageApp();
 const made = await archive(await packageFor(target), target);

@@ -1,0 +1,137 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  font: 450 18px/1.55 var(--plain);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+  transition: background-color 0.9s, color 0.9s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fat);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 1;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.wrap {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: var(--gutter);
+}
+
+section + section {
+  margin-top: var(--between);
+}
+
+/* Whatever the pets can stand on has the light edge that they have too. */
+.sticker {
+  background: var(--black);
+  border-radius: 28px;
+  box-shadow: 0 0 0 5px var(--edge);
+  color: var(--edge);
+}
+
+/* The pets are drawn over everything, each on a small canvas of its own. */
+#pets {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+#pets[hidden] {
+  display: none;
+}
+
+#pets canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* They stand still, and scroll with the page. */
+#pets.is-still,
+#pets.is-still canvas {
+  position: absolute;
+}
+
+[data-hand="grab"],
+[data-hand="grab"] * {
+  cursor: grab !important;
+}
+
+[data-hand="grabbing"],
+[data-hand="grabbing"] * {
+  cursor: grabbing !important;
+}
+
+.no-pets,
+.has-no-pets [data-live],
+.has-no-pets .radio,
+.has-no-pets .faces,
+.has-no-pets .picked-face {
+  display: none;
+}
+
+.has-no-pets .no-pets {
+  display: block;
+}
+
+.skip {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--black);
+  color: var(--edge);
+}
+
+.skip:focus {
+  top: 16px;
+}

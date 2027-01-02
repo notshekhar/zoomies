@@ -49,10 +49,52 @@ jobs:
             - name: An animal comes
               working-directory: apps/zoomies
               run: bun smoke.ts release/Zoomies-darwin-arm64/Zoomies.app/Contents/MacOS/Zoomies
+            - name: Install, and update it while it runs
+              run: scripts/try-install.sh apps/zoomies/release
             - uses: actions/upload-artifact@v4
               with:
                   name: zoomies-mac
                   path: apps/zoomies/release/zoomies-darwin-*.zip
+                  if-no-files-found: error
+
+    linux:
+        name: linux (${{ matrix.arch }})
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - arch: x64
+                      runner: ubuntu-24.04
+                      says: x86-64
+                    - arch: arm64
+                      runner: ubuntu-24.04-arm
+                      says: ARM aarch64
+        runs-on: ${{ matrix.runner }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.5.0
+            - run: bun install --frozen-lockfile
+            # What Electron needs, and a screen for it.
+            - run: sudo apt-get update && sudo apt-get install -y xvfb libgtk-3-0t64 libnss3 libasound2t64 libgbm1
+            - name: Package
+              working-directory: apps/zoomies
+              run: bun package.ts linux-${{ matrix.arch }}
+            - name: It is what it says
+              run: file apps/zoomies/release/Zoomies-linux-${{ matrix.arch }}/Zoomies | grep "${{ matrix.says }}"
+            - name: An animal comes
+              working-directory: apps/zoomies
+              run: |
+                  helper="release/Zoomies-linux-${{ matrix.arch }}/chrome-sandbox"
+                  sudo chown root:root "$helper" && sudo chmod 4755 "$helper"
+                  xvfb-run -a bun smoke.ts "$PWD/release/Zoomies-linux-${{ matrix.arch }}/Zoomies"
+            - name: Install, and update it while it runs
+              run: xvfb-run -a scripts/try-install.sh apps/zoomies/release
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: zoomies-linux-${{ matrix.arch }}
+                  path: apps/zoomies/release/zoomies-linux-*.tar.gz
                   if-no-files-found: error
 
     windows:
@@ -105,7 +147,7 @@ jobs:
 
     release:
         if: github.ref_type == 'tag'
-        needs: [check, mac, windows]
+        needs: [check, mac, linux, windows]
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4

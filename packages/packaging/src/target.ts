@@ -3,9 +3,10 @@
  *
  * The platform-specific code oren ships is the agents' native binaries, which
  * npm publishes per platform, and node-pty, whose package carries a prebuilt
- * binding for every target (packaging/nodePty.ts keeps the target's). So
- * every target packages from any host: Bun fetches the target's binaries from
- * the lockfile and the packager downloads the target's Electron.
+ * binding for every target (packaging/nodePty.ts keeps the target's). So a
+ * Mac or Linux build packages from any host: Bun fetches the target's binaries
+ * from the lockfile and the packager downloads the target's Electron. Windows'
+ * installer is made on Windows (windowsInstaller.ts).
  */
 
 export interface Target {
@@ -13,8 +14,8 @@ export interface Target {
   readonly arch: "arm64" | "x64";
 }
 
-/** What a release of oren ships. Windows is left out: agents launch through a login shell. */
-export const RELEASE_TARGETS: readonly string[] = ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64"];
+/** What a release of oren ships. Windows on ARM runs the x64 build. */
+export const RELEASE_TARGETS: readonly string[] = ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64", "win32-x64"];
 
 /** `targets`: what the app is built for, each as `<platform>-<arch>`. */
 export function parseTarget(name: string, targets = RELEASE_TARGETS): Target {

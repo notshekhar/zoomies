@@ -12,8 +12,12 @@ const { pet, app } = window.zoomies;
 /** In CSS pixels, as in settings.css. */
 const PORTRAIT_SIZE = 38;
 
-/** What it lives on. */
-const HOME = navigator.userAgent.includes("Windows") ? "taskbar" : "Dock";
+/** Where they live. On Linux they see no windows (pet-engine's desktop.ts). */
+function home(): string {
+  const { userAgent } = navigator;
+  if (userAgent.includes("Linux")) return "Along the bottom of your screen, and on what you draw.";
+  return `On the ${userAgent.includes("Windows") ? "taskbar" : "Dock"} and the tops of your windows.`;
+}
 /** Only a Mac's window has its buttons on the page. */
 document.documentElement.classList.toggle("has-frame", !navigator.userAgent.includes("Mac"));
 
@@ -61,7 +65,7 @@ function petRows(canHear: boolean): Control<PetSettings> {
   const surprise = button("Surprise", () => void app.surprise());
   const draw = button("Draw", () => void app.draw());
   find("#living").append(
-    row("On the screen", `On the ${HOME} and the tops of your windows. Throw one: it lands on its feet.`, on.box),
+    row("On the screen", `${home()} Throw one: it lands on its feet.`, on.box),
     row("Size", "", size.box),
     row("Follow the mouse", "", follows.box),
     row("Lock them in", "Click the cage's lock, and they are out.", cage.box),

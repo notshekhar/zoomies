@@ -1,0 +1,74 @@
+/* Their home, so it stays in sight wherever you are on the page. */
+.dock {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: var(--dock-high);
+  padding: 0 12px;
+  border-radius: 24px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.dock a,
+.dock button {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.dock .dock-home {
+  padding: 0;
+  line-height: 0;
+}
+
+.dock-home img {
+  border-radius: 11px;
+}
+
+.dock a:hover,
+.dock button:hover {
+  background: #2b2a2c;
+}
+
+.dock [aria-pressed="true"] {
+  background: var(--edge);
+  color: var(--black);
+}
+
+.dock .dock-get {
+  background: var(--marigold);
+  color: var(--black);
+  font: 400 18px/20px var(--fat);
+}
+
+.dock .dock-get:hover {
+  background: #ffc46f;
+}
+
+/* Nobody can call them with a mouse where there is none. */
+@media (max-width: 760px), (hover: none) {
+  .dock .dock-wide {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .dock {
+    right: 14px;
+    left: 14px;
+    justify-content: space-between;
+    transform: none;
+  }
+
+  .dock .dock-link {
+    display: none;
+  }
+}

@@ -1,0 +1,78 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding-top: clamp(36px, 7svh, 84px);
+  padding-bottom: var(--dock-takes);
+}
+
+.hero-words {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(32px, 6vw, 110px);
+  align-items: start;
+}
+
+h1 {
+  grid-row: span 2;
+  font-size: clamp(38px, 4.9vw, 72px);
+  line-height: 1;
+}
+
+.lead {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+}
+
+.hero-get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 26px;
+  font-weight: 600;
+}
+
+/* As wide as the page, or as high as there is room for with somebody on top of it. */
+.wordmark {
+  position: relative;
+  width: max-content;
+  /* The letters go on a little below their box. */
+  margin: clamp(120px, 20svh, 200px) 0 0.085em;
+  font: 400 min(calc((100vw - 2 * var(--gutter)) / 3.84), 358px, 44svh) / 0.74 var(--fat);
+  user-select: none;
+}
+
+/* Where the letters end at the top, measured in the font and in parts of its size. The round ends are left out. */
+.wordmark i {
+  position: absolute;
+  height: 0;
+}
+
+.ledge-z {
+  top: 0.08em;
+  left: 0.07em;
+  width: 0.49em;
+}
+
+.ledge-oomies {
+  top: 0.282em;
+  left: 0.72em;
+  width: 2.98em;
+}
+
+@media (max-width: 760px) {
+  .hero-words {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+
+  .hero-get {
+    margin-top: 8px;
+  }
+
+  .hero {
+    min-height: min(100svh, 760px);
+  }
+}

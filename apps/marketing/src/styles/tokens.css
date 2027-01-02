@@ -1,0 +1,38 @@
+/* The colours of the app's icon, and no others: a black cat on marigold, with the light edge of a sticker. */
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url("/fonts/bagel-fat-one.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Onest";
+  src: url("/fonts/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --marigold: #ffb347;
+  --black: #0c0c0d;
+  --edge: #fffdf8;
+  /* The cat's eyes. Only on black. */
+  --eye: #eeb32b;
+  /* While a horror film is on. */
+  --dusk: #4a3a5c;
+
+  --ground: var(--marigold);
+  --ink: var(--black);
+  --gutter: clamp(20px, 4vw, 64px);
+  --between: clamp(96px, 13vw, 190px);
+  --dock-high: 68px;
+  /* The Dock, its distance from the bottom, and some air over it. */
+  --dock-takes: calc(var(--dock-high) + 40px + env(safe-area-inset-bottom));
+  --fat: "Bagel Fat One", "Arial Black", sans-serif;
+  --plain: "Onest", system-ui, sans-serif;
+}
+
+[data-playing="horror"] {
+  --ground: var(--dusk);
+  --ink: var(--edge);
+}

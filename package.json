@@ -10,9 +10,13 @@
     "trustedDependencies": [
         "electron"
     ],
+    "//overrides": "The website's tools (vite-plus) bring their own build of vite.",
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@0.2.2"
+    },
     "scripts": {
-        "dev": "bun run --filter @oren/zoomies dev",
-        "package": "bun run --filter @oren/zoomies package",
+        "dev": "bun run --filter @zoomies/app dev",
+        "package": "bun run --filter @zoomies/app package",
         "typecheck": "bun run --filter '*' typecheck",
         "test": "bun run typecheck && bun run --filter '*' test"
     },

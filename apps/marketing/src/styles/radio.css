@@ -1,0 +1,78 @@
+.hearing {
+  align-items: end;
+}
+
+.hearing-words h2 {
+  margin-bottom: 30px;
+}
+
+/* Room for whoever stands on it. */
+.radio {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-top: 150px;
+  padding: 28px;
+}
+
+.radio-cone {
+  width: clamp(110px, 12vw, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--black) 0 17%, var(--marigold) 17.5% 46%, var(--black) 46.5% 50%, #2b2a2c 50.5% 100%);
+}
+
+.radio-keys {
+  display: grid;
+  gap: 10px;
+}
+
+.radio-keys button {
+  padding: 13px 18px 14px;
+  border-radius: 14px;
+  background: #2b2a2c;
+  font: 400 20px/1.1 var(--fat);
+  text-align: left;
+}
+
+.radio-keys button:hover {
+  background: #3a393c;
+}
+
+.radio-keys [aria-pressed="true"] {
+  background: var(--marigold);
+  color: var(--black);
+}
+
+@keyframes thump {
+  from {
+    transform: scale(1.07);
+  }
+}
+
+/* One thump to a beat, as in sound/tracks.ts. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing="song"] .radio-cone {
+    animation: thump 0.5s ease-out infinite;
+  }
+
+  [data-playing="lullaby"] .radio-cone {
+    animation: thump 2.143s ease-out infinite;
+  }
+
+  [data-playing="horror"] .radio-cone {
+    animation: thump 1.818s ease-out infinite;
+  }
+}
+
+@media (max-width: 480px) {
+  .radio {
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .radio-cone {
+    width: 92px;
+  }
+}

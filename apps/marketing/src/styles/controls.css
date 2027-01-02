@@ -1,0 +1,52 @@
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.sticker :focus-visible,
+.install :focus-visible {
+  outline-color: var(--eye);
+}
+
+.button {
+  display: inline-block;
+  padding: 15px 26px 16px;
+  border-radius: 18px;
+  background: var(--black);
+  box-shadow: 0 0 0 4px var(--edge);
+  color: var(--edge);
+  font: 400 22px/1 var(--fat);
+  text-decoration: none;
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.button.is-quiet,
+.button.is-bright {
+  background: var(--edge);
+  color: var(--black);
+}
+
+.button.is-quiet {
+  box-shadow: 0 0 0 4px var(--black);
+}
+
+.button.is-bright {
+  background: var(--marigold);
+  box-shadow: none;
+}

@@ -2,7 +2,7 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-import { compileNodeAddon } from "@oren/packaging/nodeAddon";
+import { compileNodeAddon } from "@zoomies/packaging/nodeAddon";
 import { petAddons } from "pet-engine/desktop/addon";
 
 const here = import.meta.dir;

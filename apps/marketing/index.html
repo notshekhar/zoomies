@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Zoomies: small animals that live on your desktop</title>
+    <meta name="description" content="Thirty-eight small animals that walk along your Dock, nap on your windows and dance to your music. For Mac, Windows and Linux. Try them on the page." />
+    <meta name="theme-color" content="#ffb347" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zoomies: small animals that live on your desktop" />
+    <meta property="og:description" content="They walk along your Dock, nap on your windows and dance to your music. Pick one up and throw it, right on the page." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Animals standing on the word Zoomies in fat black letters on orange." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/page.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+
+    <main id="main">
+      <section class="hero wrap">
+        <div class="hero-words">
+          <h1>Small animals that live on your desktop</h1>
+          <p class="lead">They walk along your Dock, nap on your windows and cause trouble while you work. The ones on this page are the real thing, so pick one up and throw it.</p>
+          <p class="hero-get">
+            <a class="button" href="#install">Get Zoomies</a>
+            <span>For Mac, Windows and Linux</span>
+          </p>
+          <p class="no-pets">This browser can’t draw the animals, because it has no WebGL 2. The app doesn’t need your browser.</p>
+        </div>
+        <div class="wordmark" aria-hidden="true">
+          <span>Zoomies</span>
+          <i class="ledge-z" data-ledge="word-z"></i>
+          <i class="ledge-oomies" data-ledge="word-oomies"></i>
+        </div>
+      </section>
+
+      <section class="bodies wrap">
+        <h2>Go on, throw one.</h2>
+        <div class="bodies-words">
+          <p>There is a skeleton in there. A thrown cat hits the wall, drops, and lands on its feet. The others watch it go by, or run.</p>
+          <p>Whatever they stand on, they ride on. At home that is a window you move. Here it is the page, so scroll and see who comes along.</p>
+          <button class="button is-quiet" type="button" id="bones" aria-pressed="false" data-live>Show the bones</button>
+        </div>
+      </section>
+
+      <section class="picker wrap" id="animals">
+        <h2>Thirty-eight of them. Who moves in?</h2>
+        <div class="picker-table sticker" data-ledge="picker">
+          <div class="picked">
+            <canvas class="picked-face" id="picked-face" aria-hidden="true"></canvas>
+            <div aria-live="polite">
+              <h3 id="picked-name">Black</h3>
+              <p id="picked-about">A hunter of the night. Creeps up on things, and is spooked by nothing at all.</p>
+            </div>
+          </div>
+          <div class="faces" id="faces" role="group" aria-label="The animals on this page"></div>
+        </div>
+        <p class="picker-note" id="picker-note">They say hello, play tag, wash each other and nap in a pile. Not all of them get along.</p>
+      </section>
+
+      <section class="surprises wrap" aria-labelledby="surprises-title">
+        <h2 id="surprises-title">A few times an hour, something happens.</h2>
+        <p class="sentence">
+          It may be a <button type="button" data-surprise="tornado">tornado</button>, a <button type="button" data-surprise="ufo">UFO</button>, a <button type="button" data-surprise="balloon">balloon</button>, a <button type="button" data-surprise="ball">beach ball</button>, a <button type="button" data-surprise="cloud">rain cloud</button>, a <button type="button" data-surprise="dot">red dot</button>, or a <button type="button" data-surprise="treat">treat</button> that everybody wants.
+        </p>
+      </section>
+
+      <section class="hearing wrap">
+        <div class="hearing-words">
+          <h2>They hear what your computer plays.</h2>
+          <p>Put on a song and they dance to it, to the loud parts and the quiet ones. Put on a horror film and they hide.</p>
+          <p>It listens to the sound your computer makes, never to the microphone, and nothing is recorded. macOS asks you first, and you can turn it off. It needs macOS 14.2 or Windows.</p>
+        </div>
+        <div class="radio sticker" data-ledge="radio" role="group" aria-label="Play something for them">
+          <div class="radio-cone" aria-hidden="true"></div>
+          <div class="radio-keys">
+            <button type="button" data-track="song" aria-pressed="false">A song</button>
+            <button type="button" data-track="lullaby" aria-pressed="false">A lullaby</button>
+            <button type="button" data-track="horror" aria-pressed="false">A horror film</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="building" id="building">
+        <div class="wrap building-words">
+          <h2>Build them a place.</h2>
+          <div>
+            <p>Draw floors, stairs, towers and boxes on your screen, of wood, grass, stone, clouds or candy. Put somebody in a box and it stays there until you take it out.</p>
+            <button class="button" type="button" id="draw" aria-pressed="false" data-live>Draw something</button>
+          </div>
+        </div>
+        <div class="plot" id="plot"></div>
+      </section>
+
+      <section class="manners wrap">
+        <h2>Good manners, mostly.</h2>
+        <dl>
+          <div><dt>Your desktop stays yours</dt><dd>Only the animals themselves can be touched. Every other click goes where it always went.</dd></div>
+          <div><dt>Nothing leaves your computer</dt><dd>There is no account, and the app makes no network calls. It asks the system where your windows are, not what is in them.</dd></div>
+          <div><dt>Quiet until you say so</dt><dd>They can meow, moo and roar, softly and now and then. That is off until you switch it on.</dd></div>
+          <div><dt>Every screen you have</dt><dd>They live on all of them. On Windows they leave while a film or a game fills the screen.</dd></div>
+        </dl>
+      </section>
+
+      <section class="install" id="install" data-ledge="install">
+        <div class="wrap">
+          <h2>Take them home.</h2>
+          <div class="ways">
+            <div class="way" data-system="Mac">
+              <h3>Mac and Linux</h3>
+              <p>Paste this in Terminal. It works on Apple silicon and Intel.</p>
+              <div class="command"><code>curl -fsSL https://raw.githubusercontent.com/notshekhar/zoomies/main/install.sh | bash</code><button type="button" data-copy>Copy</button></div>
+              <p class="small">Apple has not notarized Zoomies, so macOS won’t open a copy you download by hand. This way it does.</p>
+              <p class="small">On Linux it needs an X11 desktop. There the animals live along the bottom of the screen, and don’t see your windows or hear your music.</p>
+            </div>
+            <div class="way" data-system="Windows">
+              <h3>Windows</h3>
+              <p>Download the installer, for 64-bit Windows. It needs no administrator.</p>
+              <a class="button is-bright" href="https://github.com/notshekhar/zoomies/releases/latest/download/Zoomies-Setup.exe">Download for Windows</a>
+              <p class="small">It is not signed, so Windows may say it protected your PC. Choose More info, then Run anyway.</p>
+            </div>
+          </div>
+          <p class="paw">Then look for the paw in your menu bar, or next to the clock. It doesn’t update itself yet: install it again to get a newer one.</p>
+          <footer>
+            <a href="https://github.com/notshekhar/zoomies">Zoomies on GitHub</a>
+            <a href="https://github.com/notshekhar/zoomies/releases">Releases</a>
+            <a href="https://github.com/notshekhar/pet-engine">The engine behind them</a>
+            <a href="https://github.com/notshekhar/oren">They live in oren too</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <nav class="dock sticker" id="dock" aria-label="Dock">
+      <a class="dock-home" href="#top" aria-label="Zoomies, to the top"><img src="/icon.png" width="44" height="44" alt="" /></a>
+      <a class="dock-link" href="#animals">Animals</a>
+      <button class="dock-wide" type="button" id="follow" aria-pressed="false" data-live>Follow my mouse</button>
+      <button type="button" id="presence" data-live>Send them away</button>
+      <a class="dock-get" href="#install">Get Zoomies</a>
+    </nav>
+
+    <div id="pets" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

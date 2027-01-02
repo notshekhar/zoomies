@@ -29,7 +29,7 @@ describe("runsOn", () => {
 });
 
 test("what an app is not built for is refused", () => {
-  expect(() => parseTarget("win32-x64")).toThrow(/unsupported target/);
+  expect(() => parseTarget("win32-arm64")).toThrow(/unsupported target/);
   expect(parseTarget("win32-x64", ["win32-x64"])).toEqual({ platform: "win32", arch: "x64" });
   expect(() => parseTarget("linux-x64", ["win32-x64"])).toThrow(/unsupported target/);
   expect(() => parseTarget("linux")).toThrow(/unsupported target/);

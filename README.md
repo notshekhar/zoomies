@@ -9,15 +9,23 @@ on the tops of your windows, and they always have something going on.
 
 ## Install
 
-**Mac** (Apple silicon and Intel)
+**Mac** (Apple silicon and Intel) and **Linux** (x64 and ARM)
 
 ```
 curl -fsSL https://raw.githubusercontent.com/notshekhar/zoomies/main/install.sh | bash
 ```
 
-It downloads the newest release, checks it, and puts `Zoomies.app` in
-`/Applications`. The app is not notarized by Apple, so take this way rather than
-opening the zip yourself: macOS would refuse to open it.
+It downloads the newest release, checks it, installs it and opens it. Run it
+again to update: a Zoomies that is running is started again as the new one.
+
+- On a Mac it goes into `/Applications`. The app is not notarized by Apple, so
+  take this way rather than opening the zip yourself: macOS would refuse to
+  open it.
+- On Linux it goes into `~/.local/share/zoomies` and your application menu. It
+  needs an X11 desktop: Wayland lets no window stay on top of the others. It
+  also needs a compositor, which GNOME, KDE and Xfce have: without one (a bare
+  i3 or Openbox) the screen turns black behind the animals. The animals live along the bottom of the screen there, and on what you draw. They
+  do not see your windows, and do not hear your music.
 
 **Windows** (64-bit)
 
@@ -68,7 +76,7 @@ and whether they run after your mouse.
 
 ## Remove it
 
-Mac:
+Mac and Linux:
 
 ```
 curl -fsSL https://raw.githubusercontent.com/notshekhar/zoomies/main/install.sh | bash -s -- --uninstall
@@ -88,7 +96,7 @@ Windows: **Settings → Apps → Installed apps → Zoomies → Uninstall**.
 You need [Bun](https://bun.sh) 1.5, [Zig](https://ziglang.org/download) 0.17.1 and
 a C++ compiler: Xcode's command line tools on a Mac, LLVM and Visual Studio's
 build tools on Windows, where the installer also needs
-[Inno Setup](https://jrsoftware.org/isinfo.php).
+[Inno Setup](https://jrsoftware.org/isinfo.php). Linux needs only Bun.
 
 ```
 bun install
@@ -97,6 +105,6 @@ bun run test       # types and tests
 bun run package    # apps/zoomies/release
 ```
 
-This is the app. The animals are
+`apps/zoomies` is the app, and `apps/marketing` its website. The animals are
 [pet-engine](https://github.com/notshekhar/pet-engine), and live in
 [oren](https://github.com/notshekhar/oren) too.

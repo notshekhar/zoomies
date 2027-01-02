@@ -1,0 +1,106 @@
+.picker h2 {
+  max-width: 14em;
+}
+
+/* Room for whoever stands on it. */
+.picker-table {
+  display: grid;
+  grid-template-columns: minmax(260px, 4fr) minmax(0, 9fr);
+  gap: clamp(24px, 3.4vw, 56px);
+  margin-top: clamp(130px, 13vw, 190px);
+  padding: clamp(20px, 3vw, 44px);
+}
+
+.picked-face {
+  display: block;
+  width: min(300px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+
+.picked h3 {
+  margin-top: 24px;
+  font-size: clamp(34px, 3.4vw, 52px);
+  line-height: 1;
+}
+
+.picked p {
+  /* Three lines, so that nothing below moves from one animal to the next. */
+  min-height: 4.65em;
+  margin-top: 12px;
+}
+
+.faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 6px;
+  align-content: start;
+}
+
+.faces button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 2px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.faces canvas {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #2b2a2c;
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.faces button:hover canvas {
+  transform: scale(1.1);
+}
+
+.faces [aria-pressed="true"] {
+  background: var(--edge);
+  color: var(--black);
+}
+
+.faces [aria-pressed="true"] canvas {
+  background: var(--marigold);
+}
+
+.faces [aria-disabled] {
+  opacity: 0.4;
+}
+
+.picker-note {
+  max-width: 38em;
+  margin-top: 26px;
+}
+
+@media (max-width: 760px) {
+  .picker-table {
+    grid-template-columns: 1fr;
+  }
+
+  .picked {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .picked h3 {
+    margin-top: 0;
+  }
+
+  .faces {
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  }
+
+  .faces canvas {
+    width: 54px;
+    height: 54px;
+  }
+}

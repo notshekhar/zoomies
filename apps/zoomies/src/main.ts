@@ -20,6 +20,10 @@ import { PetMenu } from "./petMenu";
 const home = process.env["ZOOMIES_HOME"];
 if (home) app.setPath("userData", home);
 
+// Without a graphics driver Chromium refuses WebGL there, and no animal could be drawn. What makes
+// drawing by the processor "unsafe" is strangers' pages, and only the app's own run here.
+if (process.platform === "linux") app.commandLine.appendSwitch("enable-unsafe-swiftshader");
+
 const dist = join(app.getAppPath(), "dist");
 const pageUrl = (name: string): string => pathToFileURL(join(dist, "pages", name)).href;
 const preload = { preloadPath: join(dist, "preload", "index.cjs"), preloadArguments: app.isPackaged ? [] : [DEV_BUILD_FLAG] };
